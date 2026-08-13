@@ -79,6 +79,15 @@ async def setchannel(interaction: discord.Interaction, channel: discord.TextChan
     )
 
 
+@tree.command(name="forcereset", description="Immediately trigger a timer reset (doesn't wait for the daily schedule)")
+@app_commands.checks.has_permissions(manage_guild=True)
+async def forcereset(interaction: discord.Interaction):
+    await interaction.response.defer(thinking=True)
+    success, message = await reset_timer()
+    emoji = "✅" if success else "❌"
+    await interaction.followup.send(f"{emoji} {message}")
+
+
 @tasks.loop(hours=24)
 async def daily_reset():
     print("Running scheduled timer reset...")
