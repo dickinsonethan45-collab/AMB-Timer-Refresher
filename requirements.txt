@@ -1,2 +1,2 @@
 discord.py>=2.4.0
-playwright>=1.47.0
+playwright==1.47.0
