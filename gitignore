@@ -1,0 +1,6 @@
+__pycache__/
+storageState.json
+storageState.b64.txt
+cookies.json
+config.json
+.env
